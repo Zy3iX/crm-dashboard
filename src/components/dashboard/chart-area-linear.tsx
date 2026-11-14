@@ -31,14 +31,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Separator } from "../ui/separator";
 
 export const description = "A linear area chart of clients in chosen period";
 
 const chartConfig = {
-  _id: {
-    label: "Clients",
-    color: "--var(bg-primary)",
-  },
+    clientCount: {
+      label: "Clients",
+      color: "var(--chart-1)"
+    }
 } satisfies ChartConfig;
 
 const monthsByRange: Record<string, number> = {
@@ -158,12 +159,14 @@ export function ChartAreaLinear({
     <Card>
       <CardHeader className="flex items-center gap-2 space-y-0 border-b py-3 sm:flex-row">
         <div className="grid flex-1 gap-1">
-          <CardTitle className="text-lg font-semibold">Total clients by chosen period.</CardTitle>
+          <CardTitle className="text-lg font-semibold">
+            Total clients by chosen period.
+          </CardTitle>
           <CardDescription>
-            This data chart shows clients by each month of the last year.
+            This data chart compares average clients by past 11 month to this month.
           </CardDescription>
         </div>
-        <Select value={timerange} onValueChange={setTimerange}>
+        <Select value={timerange} onValueChange={(t) => setTimerange(t ?? "")}>
           <SelectTrigger
             className="hidden w-40 rounded-lg sm:ml-auto sm:flex"
             aria-label="Select a value"
@@ -229,9 +232,11 @@ export function ChartAreaLinear({
                 </>
               )}
             </div>
-            <div className="flex items-center gap-2 leading-none text-muted-foreground">
-              {visibleData?.[0]?.monthName &&
-                `${visibleData[0].monthName}-${visibleData[visibleData.length - 1].monthName} ${visibleData[visibleData.length - 1].year}`}
+            <div className="flex flex-col gap-2 leading-none text-muted-foreground">
+              <p>
+                {visibleData?.[0]?.monthName &&
+                  `${visibleData[0].monthName}-${visibleData[visibleData.length - 1].monthName} ${visibleData[visibleData.length - 1].year}`}
+              </p>
             </div>
           </div>
         </div>

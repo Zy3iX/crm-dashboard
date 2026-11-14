@@ -9,7 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ChartAreaLinear } from "./chart-area-linear";
+import { ChartAreaLinear } from "../../components/dashboard/chart-area-linear";
 
 type DashboardSummary = {
   totalClients: number;
@@ -163,10 +163,6 @@ export default function Page() {
         </section>
 
         <section className="space-y-4">
-          {/* <div>
-            <h2 className="text-lg font-semibold">Clients statistics</h2>
-            <p className="text-sm text-muted-foreground">Current distribution by last 12 months</p>
-          </div> */}
           <ChartAreaLinear
             buildedFullMonthsList={data?.buildedFullMonthsList ?? []}
           />
