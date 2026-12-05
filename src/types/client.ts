@@ -1,4 +1,4 @@
-type ClientType = {
+export type ClientType = {
   firstName: string;
   secondName?: string;
   lastName: string;
