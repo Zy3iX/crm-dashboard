@@ -34,7 +34,12 @@ const clientSchema = new mongoose.Schema<ClientType>(
       required: true,
       default: "Website",
     },
-    activeManager: { type: String, required: true, default: null },
+    activeManager: {
+      type: mongoose.Schema.ObjectId,
+      ref: "Manager",
+      required: true,
+      default: null,
+    },
   },
   { timestamps: true },
 );

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import dbConnect from "../../../lib/db";
-import { Client } from "../../../models/client";
+import dbConnect from "@/lib/db";
+import { Client } from "@/models/client";
 
-export async function GET(request: Request) {
+export async function GET() {
   await dbConnect();
   const clients = await Client.find({});
   return Response.json(clients, {

@@ -1,9 +1,5 @@
-type ClientType = {
-  firstName: string;
-  secondName?: string;
-  lastName: string;
+type ClientType = personBasicInfo & {
   email?: string;
-  phone: string;
   preferredLanguage: string;
   fromCountry: string;
   notes: string;
@@ -16,7 +12,7 @@ type ClientType = {
     | "Website"
     | "Referral"
     | "Other";
-  activeManager: string | null;
+  activeManager: ManagerType | null;
   createdAt: Date;
   updatedAt: Date;
 };

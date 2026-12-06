@@ -1,7 +1,7 @@
 import dbConnect from "@/lib/db";
 import { Client } from "@/models/client";
 import { NextRequest, NextResponse } from "next/server";
-import mongoose, { mongo } from "mongoose";
+import mongoose from "mongoose";
 
 export async function GET(
   request: NextRequest,
