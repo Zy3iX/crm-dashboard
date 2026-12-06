@@ -1,4 +1,5 @@
 import mongoose, { Model } from "mongoose";
+import { ClientType } from "@/types/client";
 
 const clientSchema = new mongoose.Schema<ClientType>(
   {

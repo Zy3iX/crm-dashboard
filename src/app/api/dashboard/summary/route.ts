@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import { Client } from "@/models/client";
+import { ListedClientsByYearType, IListedClientsByMonth } from "@/types/listedClientsByYear";
+import { ClientsPerMonthsListType } from "@/types/ClientsPerMonthsListType";
 
 export async function GET() {
   try {
@@ -49,7 +51,9 @@ export async function GET() {
         .lean(),
     ]);
 
-    const buildFullMonthsList = (listedClientsByYear: listedClientsByYear) => {
+    const buildFullMonthsList = (
+      listedClientsByYear: ListedClientsByYearType,
+    ): ClientsPerMonthsListType => {
       const clientsPerMonthsList = Array.from({ length: 12 }, (month, i) => {
         const d = new Date(
           Date.UTC(
@@ -68,11 +72,11 @@ export async function GET() {
         };
       });
 
-      listedClientsByYear.forEach((listedMonth) => {
+      listedClientsByYear.forEach((listedClientsByMonth: IListedClientsByMonth ) => {
         const month = clientsPerMonthsList.find((m) => {
-          return m.key === listedMonth._id;
+          return m.key === listedClientsByMonth._id;
         });
-        if (month) month.clientCount = listedMonth.clientCount;
+        if (month) month.clientCount = listedClientsByMonth.clientCount;
       });
 
       return clientsPerMonthsList;

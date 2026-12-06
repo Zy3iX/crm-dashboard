@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import dbConnect from "../../../lib/db";
-import { Client } from "../../../models/client";
+import dbConnect from "@/lib/db";
+import { Client } from "@/models/client";
+import { ClientType } from "@/types/client"
 
 export async function GET(request: Request) {
   await dbConnect();

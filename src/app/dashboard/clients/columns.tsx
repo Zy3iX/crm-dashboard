@@ -1,7 +1,7 @@
 "use client";
 
 import { createColumnHelper } from "@tanstack/react-table";
-
+import { ClientType } from "@/types/client";
 import { type DataTableFeatures } from "./data-table-features";
 
 const columnHelper = createColumnHelper<DataTableFeatures, ClientType>();

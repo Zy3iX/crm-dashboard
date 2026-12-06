@@ -1,3 +1,6 @@
+import { ClientType } from "@/types/client";
+
+
 export type ClientFilters = {
   search: string;
   status: ClientType["status"] | "all";

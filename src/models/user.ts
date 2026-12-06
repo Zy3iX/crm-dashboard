@@ -1,4 +1,5 @@
-import mongoose, { Model, Schema } from "mongoose";
+import mongoose, { Model } from "mongoose";
+import { UserType } from "@/types/auth";
 
 const UserSchema = new mongoose.Schema(
   {
