@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import { Client } from "@/models/client";
-import { ClientType } from "@/types/client"
+import { ClientType } from "@/types/client";
 
-export async function GET(request: Request) {
+export async function GET() {
   await dbConnect();
   const clients = await Client.find({});
   return Response.json(clients, {
@@ -25,17 +25,16 @@ export async function POST(request: Request) {
     }
 
     const newClient = await Client.create(body);
-    console.log(
-      `Created user: ${newClient.firstName} with ID: ${newClient._id}. `,
-      newClient,
-    );
     return NextResponse.json(
       { success: true, data: newClient },
       { status: 201 },
     );
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const errorMessage =
+      err instanceof Error ? err.message : "An unexpected error occured.";
+      
     return NextResponse.json(
-      { success: false, error: err.message },
+      { success: false, error: errorMessage },
       { status: 400 },
     );
   }
