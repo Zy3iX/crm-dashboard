@@ -1,4 +1,4 @@
-import { Schema } from "mongoose";
+import { Types } from "mongoose";
 
 export type UserType = {
   username: string;
@@ -9,7 +9,7 @@ export type UserType = {
 };
 
 export type SessionType = {
-  userId: Schema.Types.ObjectId;
+  userId: Types.ObjectId;
   tokenHash: string;
   expiresAt: Date;
 };

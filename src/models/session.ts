@@ -1,7 +1,7 @@
 import mongoose, { Model, Schema } from "mongoose";
 import { SessionType } from "@/types/auth";
 
-const SessionSchema = new mongoose.Schema<SessionType>(
+const SessionSchema = new Schema<SessionType>(
   {
     userId: {
       type: Schema.Types.ObjectId,

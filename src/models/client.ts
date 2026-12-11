@@ -1,7 +1,7 @@
-import mongoose, { Model } from "mongoose";
+import { Model, Schema, models, model } from "mongoose";
 import { ClientType } from "@/types/client";
 
-const clientSchema = new mongoose.Schema<ClientType>(
+const clientSchema = new Schema<ClientType>(
   {
     firstName: { type: String, required: true },
     secondName: { type: String, required: false },
@@ -41,4 +41,4 @@ const clientSchema = new mongoose.Schema<ClientType>(
 );
 
 export const Client: Model<ClientType> =
-  mongoose.models.Client || mongoose.model("Client", clientSchema);
+  models.Client || model("Client", clientSchema);

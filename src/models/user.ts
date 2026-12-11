@@ -1,7 +1,7 @@
-import mongoose, { Model } from "mongoose";
+import { Model, Schema, model, models } from "mongoose";
 import { UserType } from "@/types/auth";
 
-const UserSchema = new mongoose.Schema(
+const UserSchema = new Schema(
   {
     username: { type: String, required: true, unique: true },
     email: {
@@ -20,4 +20,4 @@ const UserSchema = new mongoose.Schema(
 );
 
 export const User: Model<UserType> =
-  mongoose.models.User || mongoose.model<UserType>("User", UserSchema);
+  models.User || model<UserType>("User", UserSchema);
