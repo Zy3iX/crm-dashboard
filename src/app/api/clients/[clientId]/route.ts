@@ -1,12 +1,20 @@
 import dbConnect from "@/lib/db";
 import { Client } from "@/models/client";
 import { NextRequest, NextResponse } from "next/server";
-import mongoose, { mongo } from "mongoose";
+import mongoose from "mongoose";
+import { verifySession } from "@/lib/dal";
 
 export async function GET(
-  request: NextRequest,
   { params }: { params: Promise<{ clientId: string }> },
 ) {
+  const session = await verifySession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized" },
+      { status: 401 },
+    );
+  }
   try {
     await dbConnect();
     const id = (await params).clientId;
@@ -16,7 +24,6 @@ export async function GET(
         {
           status: 400,
           error: "Bad Request",
-          message: `Passed ID of '${id}' has a wrong format.`,
         },
         { status: 400 },
       );
@@ -29,7 +36,6 @@ export async function GET(
         {
           status: 404,
           error: " Not Found",
-          message: "Client does not exists",
         },
         { status: 404 },
       );
@@ -42,7 +48,6 @@ export async function GET(
       {
         status: 500,
         error: "Internal server error",
-        message: "[GET]: Something went wrong.",
       },
       { status: 500 },
     );
@@ -53,6 +58,15 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ clientId: string }> },
 ) {
+  const session = await verifySession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized" },
+      { status: 401 },
+    );
+  }
+
   try {
     await dbConnect();
     const id = (await params).clientId;
@@ -62,7 +76,6 @@ export async function DELETE(
         {
           status: 400,
           error: "Bad Request",
-          message: `Passed ID of '${id}' has a wrong format.`,
         },
         { status: 400 },
       );
@@ -75,7 +88,6 @@ export async function DELETE(
         {
           status: 404,
           error: "Not Found",
-          message: `Client with ID of ${id} is not found.`,
         },
         { status: 404 },
       );
@@ -89,13 +101,12 @@ export async function DELETE(
       },
       { status: 200 },
     );
-  } catch (e) {
-    console.log("API Error: ", e);
+  } catch (e: unknown) {
+    console.log(e);
     return NextResponse.json(
       {
         status: 500,
         error: "Internal server error.",
-        message: "[DELETE]: Something went wrong.",
       },
       { status: 500 },
     );

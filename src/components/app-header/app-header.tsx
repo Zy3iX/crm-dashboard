@@ -8,14 +8,17 @@ import { BellRing, Globe } from "lucide-react";
 import LanguageDropdown from "@/components/navigation-menu/dropdown-language";
 import ProfileDropdown from "@/components/navigation-menu/dropdown-profile";
 import NotificationDropdown from "@/components/navigation-menu/notification-dropdown";
+import { capitalize } from "@/utils/capitalize";
 
 import styles from "./app-header.module.css";
+import { usePathname } from "next/navigation";
 
-interface AppHeaderProps {
-  pageTitle?: string;
-}
+export function AppHeader() {
+  const pathname = usePathname();
+  const pageTitle: string =
+    pathname.split("/").filter(Boolean).pop() ?? "Document";
+  const capitalizedPagetitle = capitalize(pageTitle);
 
-export function AppHeader({ pageTitle }: AppHeaderProps) {
   return (
     <header className={`${styles.header} bg-card sticky top-0 z-50 border-b`}>
       <div className="mx-auto flex items-center justify-between gap-6 px-4 py-2.5 sm:px-6 ">
@@ -27,7 +30,7 @@ export function AppHeader({ pageTitle }: AppHeaderProps) {
           />
           <a href="#" className="sticky top-0 bg-background z-10 block"></a>
           <h4 className="scroll-m-20 font-normal tracking-tight text-xl">
-            {pageTitle}
+            {capitalizedPagetitle}
           </h4>
         </div>
         <div className="flex items-center gap-2.5">

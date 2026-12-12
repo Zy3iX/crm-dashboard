@@ -5,7 +5,6 @@ import { hashPassword } from "@/lib/password";
 import { User } from "@/models/user";
 import { z } from "zod";
 import { createSession } from "@/lib/session";
-import { MongoServerError } from "mongodb";
 
 export async function POST(request: NextRequest) {
   let body: unknown;
@@ -20,19 +19,19 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const safeParseBody = RegisterSchema.safeParse(body);
-  if (!safeParseBody.success) {
+  const safeParseBodyRegister = RegisterSchema.safeParse(body);
+  if (!safeParseBodyRegister.success) {
     return NextResponse.json(
       {
         error: "Invalid input",
-        details: z.flattenError(safeParseBody.error),
+        details: z.flattenError(safeParseBodyRegister.error),
       },
       { status: 400 },
     );
   }
 
   try {
-    const { username, password, email } = safeParseBody.data;
+    const { username, password, email } = safeParseBodyRegister.data;
     await dbConnect();
     const passwordHash = await hashPassword(password);
     const newUser = await User.create({ username, passwordHash, email });
@@ -60,7 +59,7 @@ export async function POST(request: NextRequest) {
     } else {
       console.error(e);
       return NextResponse.json(
-        { error: "500 Internal server error." },
+        { error: "Internal server error." },
         { status: 500 },
       );
     }

@@ -2,8 +2,18 @@ import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import { Client } from "@/models/client";
 import { ClientType } from "@/types/client";
+import { verifySession } from "@/lib/dal";
 
 export async function GET() {
+  const session = await verifySession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized." },
+      { status: 401 },
+    );
+  }
+
   await dbConnect();
   const clients = await Client.find({});
   return Response.json(clients, {
@@ -12,6 +22,17 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const session = await verifySession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized." },
+      { status: 401 },
+    );
+  }
+
+  
+
   try {
     await dbConnect();
 
@@ -21,7 +42,7 @@ export async function POST(request: Request) {
     >;
 
     if (!body.firstName || !body.phone) {
-      return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+      return NextResponse.json({ error: "Invalid input." }, { status: 400 });
     }
 
     const newClient = await Client.create(body);
@@ -29,13 +50,11 @@ export async function POST(request: Request) {
       { success: true, data: newClient },
       { status: 201 },
     );
-  } catch (err: unknown) {
-    const errorMessage =
-      err instanceof Error ? err.message : "An unexpected error occured.";
-      
+  } catch (e: unknown) {
+    console.error(e);
     return NextResponse.json(
-      { success: false, error: errorMessage },
-      { status: 400 },
+      { success: false, error: "Internal server error." },
+      { status: 500 },
     );
   }
 }

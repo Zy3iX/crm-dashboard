@@ -1,10 +1,22 @@
 import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import { Client } from "@/models/client";
-import { ListedClientsByYearType, IListedClientsByMonth } from "@/types/listedClientsByYear";
+import {
+  ListedClientsByYearType,
+  IListedClientsByMonth,
+} from "@/types/listedClientsByYear";
 import { ClientsPerMonthsListType } from "@/types/ClientsPerMonthsListType";
+import { verifySession } from "@/lib/dal";
 
 export async function GET() {
+  const session = await verifySession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, error: "Unathorized" },
+      { status: 401 },
+    );
+  }
   try {
     await dbConnect();
 
@@ -72,12 +84,14 @@ export async function GET() {
         };
       });
 
-      listedClientsByYear.forEach((listedClientsByMonth: IListedClientsByMonth ) => {
-        const month = clientsPerMonthsList.find((m) => {
-          return m.key === listedClientsByMonth._id;
-        });
-        if (month) month.clientCount = listedClientsByMonth.clientCount;
-      });
+      listedClientsByYear.forEach(
+        (listedClientsByMonth: IListedClientsByMonth) => {
+          const month = clientsPerMonthsList.find((m) => {
+            return m.key === listedClientsByMonth._id;
+          });
+          if (month) month.clientCount = listedClientsByMonth.clientCount;
+        },
+      );
 
       return clientsPerMonthsList;
     };
@@ -99,9 +113,10 @@ export async function GET() {
       statusCounts,
       recentClients,
     });
-  } catch (e) {
+  } catch (e: unknown) {
+    console.error(e);
     return NextResponse.json(
-      { error: "Unable to load dashboard summary.", e },
+      { error: "Internal server error." },
       { status: 500 },
     );
   }

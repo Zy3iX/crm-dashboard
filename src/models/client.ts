@@ -9,13 +9,13 @@ const clientSchema = new Schema<ClientType>(
     email: { type: String, required: false },
     phone: { type: String, required: true },
     preferredLanguage: {
+      enum: ["English", "Kazakh", "Russian", "Chinese"],
       type: String,
       required: true,
-      enum: ["English", "Russian", "Chinese"],
     },
     fromCountry: { type: String, required: true, default: "Kazakhstan" },
-    notes: { type: String, required: true, default: null },
-    birthDate: { type: Date, required: true, default: null },
+    notes: { type: String, required: false, default: null },
+    birthDate: { type: Date, required: true },
     status: {
       type: String,
       enum: ["New", "Contacted", "Customer", "Lost", "Qualified"],
@@ -24,18 +24,16 @@ const clientSchema = new Schema<ClientType>(
     },
     source: {
       type: String,
-      enum: [
-        "Instagram",
-        "Facebook",
-        "Whatsapp",
-        "Website",
-        "Referral",
-        "Other",
-      ],
+      enum: ["Instagram", "Facebook", "Website", "Referral", "Other"],
       required: true,
       default: "Website",
     },
-    activeManager: { type: String, required: true, default: null },
+    activeManager: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: false,
+      default: null,
+    },
   },
   { timestamps: true },
 );

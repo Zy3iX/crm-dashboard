@@ -4,18 +4,12 @@ export type ClientType = {
   lastName: string;
   email?: string;
   phone: string;
-  preferredLanguage: string;
+  preferredLanguage: "English" | "Kazakh" | "Russian" | "Chinese";
   fromCountry: string;
   notes: string;
   birthDate: Date;
   status: "New" | "Contacted" | "Customer" | "Lost" | "Qualified";
-  source:
-    | "Instagram"
-    | "Facebook"
-    | "Whatsapp"
-    | "Website"
-    | "Referral"
-    | "Other";
+  source: "Instagram" | "Facebook" | "Website" | "Referral" | "Other";
   activeManager: string | null;
   createdAt: Date;
   updatedAt: Date;

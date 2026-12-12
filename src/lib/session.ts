@@ -4,8 +4,8 @@ import dbConnect from "@/lib/db";
 import { cookies } from "next/headers";
 import { SessionType } from "@/types/auth";
 import { Session } from "@/models/session";
+import { SESSION_COOKIE_NAME } from "./constants/auth";
 
-export const SESSION_COOKIE_NAME = "session_token";
 const SESSION_TTL_MS = 604800000; // 7 days in ms.
 
 export const generateSessionToken = (): string => {
