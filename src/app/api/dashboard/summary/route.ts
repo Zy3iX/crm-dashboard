@@ -13,7 +13,7 @@ export async function GET() {
 
   if (!session) {
     return NextResponse.json(
-      { success: false, error: "Unathorized" },
+      { success: false, error: "Unauthorized" },
       { status: 401 },
     );
   }
@@ -105,18 +105,22 @@ export async function GET() {
       _id: client._id.toString(),
     }));
 
-    return NextResponse.json({
-      totalClients,
-      buildedFullMonthsList: buildFullMonthsList(listedClientsByYear),
-      qualifiedLeads,
-      customers,
-      statusCounts,
-      recentClients,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        totalClients,
+        buildedFullMonthsList: buildFullMonthsList(listedClientsByYear),
+        qualifiedLeads,
+        customers,
+        statusCounts,
+        recentClients,
+      },
+      { status: 200 },
+    );
   } catch (e: unknown) {
     console.error(e);
     return NextResponse.json(
-      { error: "Internal server error." },
+      { success: false, error: "Internal server error." },
       { status: 500 },
     );
   }

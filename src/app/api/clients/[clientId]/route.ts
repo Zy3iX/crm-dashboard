@@ -1,11 +1,16 @@
 import dbConnect from "@/lib/db";
 import { Client } from "@/models/client";
 import { NextRequest, NextResponse } from "next/server";
-import mongoose from "mongoose";
 import { verifySession } from "@/lib/dal";
+import isValidObjectId from "@/utils/isValidObjectId";
 
 export async function GET(
-  { params }: { params: Promise<{ clientId: string }> },
+  request: NextRequest,
+  {
+    params,
+  }: {
+    params: Promise<{ clientId: string }>;
+  },
 ) {
   const session = await verifySession();
 
@@ -15,38 +20,72 @@ export async function GET(
       { status: 401 },
     );
   }
-  try {
-    await dbConnect();
-    const id = (await params).clientId;
 
-    if (!mongoose.Types.ObjectId.isValid(id)) {
+  let id: string;
+
+  try {
+    id = (await params).clientId;
+    if (!isValidObjectId(id)) {
       return NextResponse.json(
         {
-          status: 400,
-          error: "Bad Request",
+          success: false,
+          error: "Invalid ID.",
         },
         { status: 400 },
       );
     }
+  } catch (e) {
+    console.error(e);
+    return NextResponse.json(
+      { success: false, error: "Internal server error." },
+      { status: 500 },
+    );
+  }
 
-    const client = await Client.findById(id);
+  try {
+    await dbConnect();
+    const client = await Client.findById(id)
+      .select(
+        "_id firstName lastName email phone preferredLanguage fromCountry notes birthDate status source activeManager",
+      )
+      .populate("activeManager", "username")
+      .lean();
 
     if (!client) {
       return NextResponse.json(
         {
-          status: 404,
-          error: " Not Found",
+          success: false,
+          error: "Not Found",
         },
         { status: 404 },
       );
     }
 
-    return NextResponse.json(client);
-  } catch (e) {
-    console.log("API error: ", e);
     return NextResponse.json(
       {
-        status: 500,
+        success: true,
+        data: {
+          id: client._id,
+          firstName: client.firstName,
+          lastName: client.lastName,
+          phone: client.phone,
+          email: client.email,
+          preferredLanguage: client.preferredLanguage,
+          fromCountry: client.fromCountry,
+          notes: client.notes,
+          birthDate: client.birthDate,
+          status: client.status,
+          source: client.source,
+          activeManager: client.activeManager,
+        },
+      },
+      { status: 200 },
+    );
+  } catch (e) {
+    console.error(e);
+    return NextResponse.json(
+      {
+        success: false,
         error: "Internal server error",
       },
       { status: 500 },
@@ -56,7 +95,11 @@ export async function GET(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: Promise<{ clientId: string }> },
+  {
+    params,
+  }: {
+    params: Promise<{ clientId: string }>;
+  },
 ) {
   const session = await verifySession();
 
@@ -67,26 +110,36 @@ export async function DELETE(
     );
   }
 
-  try {
-    await dbConnect();
-    const id = (await params).clientId;
+  let id: string;
 
-    if (!mongoose.Types.ObjectId.isValid(id)) {
+  try {
+    id = (await params).clientId;
+
+    if (!isValidObjectId(id)) {
       return NextResponse.json(
         {
-          status: 400,
+          success: false,
           error: "Bad Request",
         },
         { status: 400 },
       );
     }
+  } catch (e) {
+    console.error(e);
+    return NextResponse.json(
+      { success: false, error: "Internal server error." },
+      { status: 500 },
+    );
+  }
 
-    const client = await Client.findByIdAndDelete(id);
+  try {
+    await dbConnect();
+    const client = await Client.deleteOne({ _id: id });
 
-    if (!client) {
+    if (!client || client.deletedCount === 0) {
       return NextResponse.json(
         {
-          status: 404,
+          success: false,
           error: "Not Found",
         },
         { status: 404 },
@@ -95,17 +148,18 @@ export async function DELETE(
 
     return NextResponse.json(
       {
-        status: 200,
-        message: "Successfully deleted Client",
-        data: client,
+        success: true,
+        data: {
+          deleted: client.acknowledged,
+        },
       },
       { status: 200 },
     );
   } catch (e: unknown) {
-    console.log(e);
+    console.error(e);
     return NextResponse.json(
       {
-        status: 500,
+        success: false,
         error: "Internal server error.",
       },
       { status: 500 },

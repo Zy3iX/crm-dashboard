@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
-import { Client, Client } from "@/models/client";
-import { ClientType } from "@/types/client";
+import { Client } from "@/models/client";
 import { verifySession } from "@/lib/dal";
 import { ClientSchema } from "@/lib/validations/client";
 import z from "zod";
@@ -16,14 +15,29 @@ export async function GET() {
     );
   }
 
-  await dbConnect();
-  const clients = await Client.find({});
-  return NextResponse.json(
-    { success: true, data: clients },
-    {
-      status: 200,
-    },
-  );
+  try {
+    await dbConnect();
+    const clients = await Client.find({})
+      .sort({ createdAt: -1 })
+      .select(
+        "_id firstName lastName phone preferredLanguage status createdAt activeManager",
+      )
+      .populate("activeManager", "username")
+      .lean();
+
+    return NextResponse.json(
+      { success: true, data: clients },
+      {
+        status: 200,
+      },
+    );
+  } catch (e) {
+    console.error(e);
+    return NextResponse.json(
+      { success: false, error: "Internal server error." },
+      { status: 500 },
+    );
+  }
 }
 
 export async function POST(request: NextRequest) {
@@ -59,9 +73,18 @@ export async function POST(request: NextRequest) {
 
   try {
     await dbConnect();
-    const { ...fields } = safeParseBodyClient;
-    const client = await Client.create({fields})
-
+    const client = await Client.create({ ...safeParseBodyClient.data });
+    return NextResponse.json(
+      {
+        success: true,
+        data: {
+          id: client._id,
+          firstName: client.firstName,
+          lastName: client.lastName,
+        },
+      },
+      { status: 201 },
+    );
   } catch (e) {
     console.error(e);
     return NextResponse.json(
@@ -72,29 +95,4 @@ export async function POST(request: NextRequest) {
       { status: 500 },
     );
   }
-
-  // try {
-  //   await dbConnect();
-
-  //   const body = (await request.json()) as Omit<
-  //     ClientType,
-  //     "createdAt" | "_id"
-  //   >;
-
-  //   if (!body.firstName || !body.phone) {
-  //     return NextResponse.json({ error: "Invalid input." }, { status: 400 });
-  //   }
-
-  //   const newClient = await Client.create(body);
-  //   return NextResponse.json(
-  //     { success: true, data: newClient },
-  //     { status: 201 },
-  //   );
-  // } catch (e: unknown) {
-  //   console.error(e);
-  //   return NextResponse.json(
-  //     { success: false, error: "Internal server error." },
-  //     { status: 500 },
-  //   );
-  // }
 }
