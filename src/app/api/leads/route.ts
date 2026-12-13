@@ -2,7 +2,7 @@ import dbConnect from "@/lib/db";
 import { LeadSchema } from "@/lib/validations/lead";
 import { Client } from "@/models/client";
 import { NextRequest, NextResponse } from "next/server";
-import z, { success } from "zod";
+import z from "zod";
 
 export async function POST(request: NextRequest) {
   let body: unknown;

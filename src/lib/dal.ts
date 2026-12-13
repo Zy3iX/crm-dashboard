@@ -3,7 +3,7 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { hashSessionToken } from "./session";
 import { SESSION_COOKIE_NAME } from "./constants/auth";
- import dbConnect from "./db";
+import dbConnect from "./db";
 import { Session } from "@/models/session";
 import { User } from "@/models/user";
 
@@ -36,6 +36,7 @@ export const verifySession = cache(async () => {
     id: user._id.toString(),
     username: user.username,
     email: user.email,
+    isMfaEnabled: user.isMfaEnabled,
     avatar: user.avatar ?? null,
   };
 });

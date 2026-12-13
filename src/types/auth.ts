@@ -1,4 +1,5 @@
 import { Types } from "mongoose";
+import type { Role } from "@/lib/constants/auth";
 
 export type UserType = {
   username: string;
@@ -6,6 +7,7 @@ export type UserType = {
   passwordHash: string;
   isMfaEnabled?: boolean;
   avatar?: string;
+  role: Role;
 };
 
 export type SessionType = {

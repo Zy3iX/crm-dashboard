@@ -15,6 +15,15 @@ const UserSchema = new Schema(
     passwordHash: { type: String, required: true, select: false },
     isMfaEnabled: { type: Boolean, required: false, default: false },
     avatar: { type: String, required: false, default: null },
+    role: {
+      type: String,
+      enum: {
+        values: ["manager", "admin"],
+        message: "Not valid.",
+      },
+      required: true,
+      default: "manager"
+    },
   },
   { timestamps: true },
 );
