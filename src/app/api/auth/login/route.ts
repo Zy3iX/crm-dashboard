@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
 
     if (!user || !(await verifyPassword(password, user.passwordHash))) {
       return NextResponse.json(
-        { error: "Invalid email or password" },
+        { error: "Invalid email or password." },
         { status: 401 },
       );
     }
@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
   } catch (e) {
     console.error(e);
     return NextResponse.json(
-      { success: false, error: "Internal server error" },
+      { success: false, error: "Internal server error." },
       { status: 500 },
     );
   }

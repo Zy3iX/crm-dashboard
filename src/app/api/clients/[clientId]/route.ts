@@ -16,7 +16,7 @@ export async function GET(
 
   if (!session) {
     return NextResponse.json(
-      { success: false, error: "Unauthorized" },
+      { success: false, error: "Unauthorized." },
       { status: 401 },
     );
   }
@@ -55,7 +55,7 @@ export async function GET(
       return NextResponse.json(
         {
           success: false,
-          error: "Not Found",
+          error: "Not Found.",
         },
         { status: 404 },
       );
@@ -86,7 +86,7 @@ export async function GET(
     return NextResponse.json(
       {
         success: false,
-        error: "Internal server error",
+        error: "Internal server error.",
       },
       { status: 500 },
     );
@@ -105,7 +105,7 @@ export async function DELETE(
 
   if (!session) {
     return NextResponse.json(
-      { success: false, error: "Unauthorized" },
+      { success: false, error: "Unauthorized." },
       { status: 401 },
     );
   }
@@ -119,7 +119,7 @@ export async function DELETE(
       return NextResponse.json(
         {
           success: false,
-          error: "Bad Request",
+          error: "Bad Request.",
         },
         { status: 400 },
       );

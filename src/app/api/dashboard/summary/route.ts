@@ -13,7 +13,7 @@ export async function GET() {
 
   if (!session) {
     return NextResponse.json(
-      { success: false, error: "Unauthorized" },
+      { success: false, error: "Unauthorized." },
       { status: 401 },
     );
   }

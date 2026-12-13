@@ -34,7 +34,7 @@ export const ClientSchema = z.object({
       if (!parsed || !parsed.isValid()) {
         ctx.addIssue({
           code: "custom",
-          message: "Enter a valid international phone number starting with  +",
+          message: "Enter a valid international phone number starting with +",
         });
         return z.NEVER;
       }
@@ -52,9 +52,10 @@ export const ClientSchema = z.object({
   notes: z
     .string()
     .trim()
-    .min(1, "Note should be at least 1 character.")
+    .min(1, "Notes should be at least 1 character.")
     .max(2000, "Notes are too long.")
-    .default("No notes"),
+    .nullable()
+    .default(null),
   birthDate: z.iso
     .date({ error: "Invalid birthdate" })
     .transform((str) => new Date(str))

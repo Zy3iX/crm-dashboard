@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
   } catch (e) {
     console.error(e);
     return NextResponse.json(
-      { success: false, error: "Invalid JSON" },
+      { success: false, error: "Invalid JSON." },
       { status: 400 },
     );
   }
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
   if (!safeParseBodyRegister.success) {
     return NextResponse.json(
       {
-        error: "Invalid input",
+        error: "Invalid input.",
         details: z.flattenError(safeParseBodyRegister.error),
       },
       { status: 400 },
@@ -34,12 +34,12 @@ export async function POST(request: NextRequest) {
     const { username, password, email } = safeParseBodyRegister.data;
     await dbConnect();
     const passwordHash = await hashPassword(password);
-    const newUser = await User.create({ username, passwordHash, email });
-    await createSession(newUser._id);
+    const user = await User.create({ username, passwordHash, email });
+    await createSession(user._id);
     return NextResponse.json(
       {
         success: true,
-        data: { id: newUser._id.toString(), email, username },
+        data: { id: user._id.toString(), email, username },
       },
       { status: 201 },
     );
@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
     ) {
       return NextResponse.json(
         {
-          error: "User with this email or username already exists",
+          error: "User with this email or username already exists.",
         },
         { status: 409 },
       );

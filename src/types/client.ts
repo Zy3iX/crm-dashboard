@@ -7,7 +7,7 @@ export type ClientType = {
   phone: string;
   preferredLanguage: "English" | "Kazakh" | "Russian" | "Chinese";
   fromCountry: string;
-  notes: string;
+  notes: string | null;
   birthDate: Date;
   status: "New" | "Contacted" | "Customer" | "Lost" | "Qualified";
   source: "Instagram" | "Facebook" | "Website" | "Referral" | "Other";

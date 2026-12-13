@@ -8,7 +8,7 @@ export async function POST() {
   } catch (e) {
     console.error(e);
     return NextResponse.json(
-      { success: false, error: "Internal server error" },
+      { success: false, error: "Internal server error." },
       { status: 500 },
     );
   }

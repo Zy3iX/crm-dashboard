@@ -14,7 +14,7 @@ const clientSchema = new Schema<ClientType>(
       default: "English",
     },
     fromCountry: { type: String, required: true, default: "Kazakhstan" },
-    notes: { type: String, required: true, default: "No notes" },
+    notes: { type: String, required: false, default: null },
     birthDate: { type: Date, required: true },
     status: {
       type: String,
