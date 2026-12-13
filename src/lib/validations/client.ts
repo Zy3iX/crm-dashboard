@@ -1,45 +1,89 @@
 import z from "zod";
+import { parsePhoneNumberFromString } from "libphonenumber-js";
+
+const objectIdRegex = /^[0-9a-fA-F]{24}$/;
 
 export const ClientSchema = z.object({
   firstName: z
     .string()
     .trim()
     .min(1, "First name is required.")
-    .max(15, "First name is too long"),
-  secondName: z.string().trim().max(15, "Second name is too long").optional(),
+    .max(50, "First name is too long."),
   lastName: z
     .string()
     .trim()
     .min(1, "Last name is required.")
-    .max(15, "Last name is too long"),
-  email: z.email("Invalid email address").trim().optional(),
+    .max(50, "Last name is too long"),
+  email: z
+    .preprocess(
+      (val) => (val === "" || val === undefined ? null : val),
+      z
+        .string()
+        .trim()
+        .toLowerCase()
+        .pipe(z.email("Invalid email address"))
+        .nullable()
+        .optional(),
+    )
+    .default(null),
   phone: z
     .string()
     .trim()
-    .min(6, "Phone number should be at least 6 characters long.")
-    .max(15, "Phone number shouldn't be more than 15 characters."),
-  preferredLanguage: z.enum(["English", "Kazakh", "Russian", "Chinese"]),
-  fromCountry: z.string().trim().default("Kazakhstan"),
-  notes: z.string().trim().nullable().default(null),
+    .transform((val, ctx) => {
+      const parsed = parsePhoneNumberFromString(val);
+      if (!parsed || !parsed.isValid()) {
+        ctx.addIssue({
+          code: "custom",
+          message: "Enter a valid international phone number starting with  +",
+        });
+        return z.NEVER;
+      }
+      return parsed.number;
+    }),
+  preferredLanguage: z
+    .enum(["English", "Kazakh", "Russian", "Chinese"])
+    .default("English"),
+  fromCountry: z
+    .string()
+    .trim()
+    .min(1, "Country origin should be at least 1 character.")
+    .max(100, "Country origin is too long.")
+    .default("Kazakhstan"),
+  notes: z
+    .string()
+    .trim()
+    .min(1, "Note should be at least 1 character.")
+    .max(2000, "Notes are too long.")
+    .default("No notes"),
   birthDate: z.iso
     .date({ error: "Invalid birthdate" })
-    .refine((val) => new Date(`${val}T00:00:00Z`) <= new Date(), {
-      error: "Birth date cannot be in the future",
-    })
+    .transform((str) => new Date(str))
     .refine(
-      (val) => new Date(`${val}T00:00:00Z`) >= new Date("1900-01-01T00:00:00Z"),
+      (date) =>
+        date.getTime() < new Date().getTime() &&
+        new Date(date) > new Date("1940-01-01"),
       {
-        error: "Birth date is too far in the past",
+        error: "Invalid date. It must be between 1940-01-01 and today.",
       },
-    )
-    .transform((val) => new Date(`${val}T00:00:00Z`)),
+    ),
   status: z
-    .enum(["New", "Contacted", "Customer", "Lost", "Qualified"])
+    .enum(
+      ["New", "Contacted", "Customer", "Lost", "Qualified"],
+      "Invalid status.",
+    )
     .default("New"),
   source: z
-    .enum(["Instagram", "Facebook", "Website", "Referral", "Other"])
+    .enum(
+      ["Instagram", "Facebook", "Website", "Referral", "Other"],
+      "Invalid source.",
+    )
     .default("Website"),
-  activeManager: z.string().nullable().default(null),
+  activeManager: z
+    .preprocess(
+      (val) => (val === "" || val === undefined ? null : val),
+      z.string().regex(objectIdRegex, "Invalid manager ID.").nullable(),
+    )
+    .default(null),
 });
 
 export type ClientInput = z.infer<typeof ClientSchema>;

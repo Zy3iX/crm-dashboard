@@ -1,8 +1,9 @@
+import type { Types } from "mongoose";
+
 export type ClientType = {
   firstName: string;
-  secondName?: string;
   lastName: string;
-  email?: string;
+  email?: string | null;
   phone: string;
   preferredLanguage: "English" | "Kazakh" | "Russian" | "Chinese";
   fromCountry: string;
@@ -10,7 +11,7 @@ export type ClientType = {
   birthDate: Date;
   status: "New" | "Contacted" | "Customer" | "Lost" | "Qualified";
   source: "Instagram" | "Facebook" | "Website" | "Referral" | "Other";
-  activeManager: string | null;
+  activeManager: Types.ObjectId | null;
   createdAt: Date;
   updatedAt: Date;
 };

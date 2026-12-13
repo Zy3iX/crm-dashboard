@@ -4,17 +4,17 @@ import { ClientType } from "@/types/client";
 const clientSchema = new Schema<ClientType>(
   {
     firstName: { type: String, required: true },
-    secondName: { type: String, required: false },
     lastName: { type: String, required: true },
-    email: { type: String, required: false },
+    email: { type: String, required: false, default: null },
     phone: { type: String, required: true },
     preferredLanguage: {
       enum: ["English", "Kazakh", "Russian", "Chinese"],
       type: String,
       required: true,
+      default: "English",
     },
     fromCountry: { type: String, required: true, default: "Kazakhstan" },
-    notes: { type: String, required: false, default: null },
+    notes: { type: String, required: true, default: "No notes" },
     birthDate: { type: Date, required: true },
     status: {
       type: String,
@@ -31,7 +31,6 @@ const clientSchema = new Schema<ClientType>(
     activeManager: {
       type: Schema.Types.ObjectId,
       ref: "User",
-      required: false,
       default: null,
     },
   },
