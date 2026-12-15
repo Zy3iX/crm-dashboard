@@ -13,7 +13,7 @@ function safeFrom(from: unknown, fallback = "/dashboard"): string {
 }
 
 const isUnder = (pathname: string, base: string) => {
-  pathname === base || pathname.startsWith(`${base}/`);
+  return pathname === base || pathname.startsWith(`${base}/`);
 };
 
 export function proxy(request: NextRequest) {
