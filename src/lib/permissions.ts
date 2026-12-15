@@ -85,5 +85,5 @@ export const ROLES_PERMISSIONS = {
 } satisfies Record<Role, ReadonlySet<Permission>>;
 
 export function hasPermission(role: Role, permission: Permission): boolean {
-  return ROLES_PERMISSIONS[role].has(permission);
+  return ROLES_PERMISSIONS[role].has(permission) ?? false;
 }

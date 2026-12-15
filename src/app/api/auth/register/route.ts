@@ -35,7 +35,6 @@ export async function POST(request: NextRequest) {
     await dbConnect();
     const passwordHash = await hashPassword(password);
     const user = await User.create({ username, passwordHash, email });
-    await createSession(user._id);
     return NextResponse.json(
       {
         success: true,

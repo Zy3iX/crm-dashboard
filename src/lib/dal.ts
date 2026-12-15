@@ -27,7 +27,7 @@ export const verifySession = cache(async () => {
   }
 
   const user = await User.findById(session.userId)
-    .select("username email avatar isMfaEnabled")
+    .select("username email avatar isMfaEnabled role")
     .lean();
 
   if (!user) return null;
@@ -36,7 +36,8 @@ export const verifySession = cache(async () => {
     id: user._id.toString(),
     username: user.username,
     email: user.email,
-    isMfaEnabled: user.isMfaEnabled,
     avatar: user.avatar ?? null,
+    isMfaEnabled: user.isMfaEnabled,
+    role: user.role,
   };
 });

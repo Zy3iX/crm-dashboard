@@ -1,5 +1,5 @@
 import { Types } from "mongoose";
-import type { Role } from "@/lib/constants/auth";
+import type { Role } from "@/lib/permissions";
 
 export type UserType = {
   username: string;
