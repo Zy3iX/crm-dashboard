@@ -3,6 +3,7 @@ import { Client } from "@/models/client";
 import { NextRequest, NextResponse } from "next/server";
 import { verifySession } from "@/lib/dal";
 import isValidObjectId from "@/utils/isValidObjectId";
+import { hasPermission } from "@/lib/permissions";
 
 export async function GET(
   request: NextRequest,
@@ -18,6 +19,13 @@ export async function GET(
     return NextResponse.json(
       { success: false, error: "Unauthorized." },
       { status: 401 },
+    );
+  }
+
+  if (!hasPermission(session.role, "client:read")) {
+    return NextResponse.json(
+      { success: false, error: "Forbidden." },
+      { status: 403 },
     );
   }
 
@@ -107,6 +115,13 @@ export async function DELETE(
     return NextResponse.json(
       { success: false, error: "Unauthorized." },
       { status: 401 },
+    );
+  }
+
+  if (!hasPermission(session.role, "client:delete")) {
+    return NextResponse.json(
+      { success: false, error: "Forbidden." },
+      { status: 403 },
     );
   }
 

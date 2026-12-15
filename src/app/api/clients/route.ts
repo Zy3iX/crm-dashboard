@@ -4,6 +4,7 @@ import { Client } from "@/models/client";
 import { verifySession } from "@/lib/dal";
 import { ClientSchema } from "@/lib/validations/client";
 import z from "zod";
+import { hasPermission } from "@/lib/permissions";
 
 export async function GET() {
   const session = await verifySession();
@@ -12,6 +13,13 @@ export async function GET() {
     return NextResponse.json(
       { success: false, error: "Unauthorized." },
       { status: 401 },
+    );
+  }
+
+  if (!hasPermission(session.role, "client:read")) {
+    return NextResponse.json(
+      { success: false, error: "Forbidden." },
+      { status: 403 },
     );
   }
 
@@ -47,6 +55,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       { success: false, error: "Unauthorized." },
       { status: 401 },
+    );
+  }
+
+  if (!hasPermission(session.role, "client:create")) {
+    return NextResponse.json(
+      { success: false, error: "Forbidden." },
+      { status: 403 },
     );
   }
 

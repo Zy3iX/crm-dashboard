@@ -50,40 +50,42 @@ export type Role = (typeof ROLES)[number];
 export const ROLES_PERMISSIONS = {
   admin: new Set<Permission>(PERMISSIONS),
   manager: new Set<Permission>([
-    "client:read",
-    "client:create",
-    "client:update",
+    "booking:read",
+    "booking:create",
+    "booking:update",
+    "booking:delete", //
     "message:read",
     "message:create",
     "message:update",
     "message:delete", // Только свои, далее будет проверка своих сообщений
+    "destination:read",
+    "destination:create",
+    "destination:update",
+    "destination:delete", //
+    "tour:read",
+    "tour:create",
+    "tour:update",
+    "tour:delete", //
     "payment:read",
     "payment:create",
     "payment:update",
     "invoice:read",
     "invoice:create",
     "invoice:update",
-    "destination:read",
-    "destination:create",
-    "destination:update",
-    "destination:delete",
-    "booking:read",
-    "booking:create",
-    "booking:update",
-    "booking:delete",
-    "tour:read",
-    "tour:create",
-    "tour:update",
-    "tour:delete",
-    "review:create",
-    "review:read",
+    "client:read",
+    "client:create",
+    "client:update",
     "user:read",
     "guide:read",
     "guide:update",
     "guide:create",
+    "review:create",
+    "review:read",
   ]),
 } satisfies Record<Role, ReadonlySet<Permission>>;
 
 export function hasPermission(role: Role, permission: Permission): boolean {
-  return ROLES_PERMISSIONS[role].has(permission) ?? false;
+  if (!Object.hasOwn(ROLES_PERMISSIONS, role)) return false;
+
+  return ROLES_PERMISSIONS[role].has(permission);
 }

@@ -4,9 +4,26 @@ import dbConnect from "@/lib/db";
 import { hashPassword } from "@/lib/password";
 import { User } from "@/models/user";
 import { z } from "zod";
-import { createSession } from "@/lib/session";
+import { verifySession } from "@/lib/dal";
+import { hasPermission } from "@/lib/permissions";
 
 export async function POST(request: NextRequest) {
+  const session = await verifySession();
+
+  if (!session) {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized." },
+      { status: 401 },
+    );
+  }
+
+  if (!hasPermission(session.role, "user:create")) {
+    return NextResponse.json(
+      { success: false, error: "Forbidden." },
+      { status: 403 },
+    );
+  }
+
   let body: unknown;
 
   try {

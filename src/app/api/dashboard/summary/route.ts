@@ -7,6 +7,7 @@ import {
 } from "@/types/listedClientsByYear";
 import { ClientsPerMonthsListType } from "@/types/ClientsPerMonthsListType";
 import { verifySession } from "@/lib/dal";
+import { hasPermission } from "@/lib/permissions";
 
 export async function GET() {
   const session = await verifySession();
