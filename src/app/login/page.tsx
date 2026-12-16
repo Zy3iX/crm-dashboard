@@ -1,14 +1,20 @@
 import { verifySession } from "@/lib/dal";
 import { redirect } from "next/navigation";
-import LoginForm from "./LoginForm";
+import LoginForm from "./login-form";
+import { Suspense } from "react";
+import { Spinner } from "@/components/ui/spinner";
 
 export default async function Page() {
-    const session = await verifySession();
-    if(session){
-        redirect('/dashboard')
-    }
+  const session = await verifySession();
+  if (session) {
+    redirect("/dashboard");
+  }
 
-  return <main>
-    <LoginForm />
-  </main>;
+  return (
+    <main>
+      <Suspense fallback={<Spinner className="size-10" />}>
+        <LoginForm />
+      </Suspense>
+    </main>
+  );
 }

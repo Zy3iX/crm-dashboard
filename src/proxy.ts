@@ -3,18 +3,9 @@ import { SESSION_COOKIE_NAME } from "@/lib/constants/auth";
 
 const PROTECTED = ["/dashboard"];
 
-function safeFrom(from: unknown, fallback = "/dashboard"): string {
-  if (typeof from !== "string") return fallback;
-  if (!from.startsWith("/")) return fallback;
-  if (from.startsWith("//")) return fallback;
-  if (from.startsWith("\\")) return fallback;
-  if (from.startsWith("/\\")) return fallback;
-  return from;
-}
-
 const isUnder = (pathname: string, base: string) => {
   return pathname === base || pathname.startsWith(`${base}/`);
-};
+};                              
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
