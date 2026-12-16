@@ -68,7 +68,10 @@ export function AppHeader({ user }: { user: UserSession }) {
                 suppressHydrationWarning
               >
                 <Avatar className="size-7 rounded-full">
-                  <AvatarImage />
+                  <AvatarImage
+                    src={user.avatar ?? undefined}
+                    alt={user.username}
+                  />
                   <AvatarFallback>
                     {user.username.slice(0, 2).toUpperCase()}
                   </AvatarFallback>

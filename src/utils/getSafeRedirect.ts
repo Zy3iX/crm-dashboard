@@ -5,7 +5,6 @@ export default function getSafeRedirect(
 ): string {
   if (!rawFrom) return fallback;
   if (!rawFrom.startsWith("/")) return fallback;
-  if (rawFrom.startsWith("//")) return fallback;
   if (rawFrom.startsWith("/\\")) return fallback;
   if (rawFrom.startsWith("//")) return fallback;
   const blockedPaths = ["/login", "/api/auth/logout"];

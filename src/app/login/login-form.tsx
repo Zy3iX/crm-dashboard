@@ -85,7 +85,7 @@ export default function LoginForm() {
   };
 
   return (
-    <Card className="w-full sm:max-w-md md:max-w-lg lg:max-w-xl mb-64 zoom-[1.2]">
+    <Card className="w-full sm:max-w-md md:max-w-lg lg:max-w-xl">
       <CardHeader>
         <CardTitle className="text-2xl">Login</CardTitle>
         <CardDescription>Enter your email and password.</CardDescription>

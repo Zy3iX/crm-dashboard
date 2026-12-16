@@ -11,7 +11,7 @@ export default async function Page() {
   }
 
   return (
-    <main className="w-full h-screen flex justify-center items-center flex-col">
+    <main className="w-full min-h-dvh p-4 flex justify-center items-center flex-col">
       <Suspense fallback={<Spinner className="size-10" />}>
         <LoginForm />
       </Suspense>
