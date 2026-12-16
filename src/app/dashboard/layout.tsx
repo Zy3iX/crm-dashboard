@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import React from "react";
 
 import { verifySession } from "@/lib/dal";
-import { UserSession, UserType } from "@/types/auth";
+import { UserSession } from "@/types/auth";
 
 export default async function DashboardLayout({
   children,

@@ -6,7 +6,6 @@ import {
   TrendingDown,
   MoveRight,
   FaceSlightlyFrowning,
-  Ghost,
 } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
 import { useState } from "react";
@@ -152,7 +151,6 @@ export function ChartAreaLinear({
 
   const trend = findTrend(visibleData);
   const trendResult = trendDescription[trend.status];
-  console.log(trendResult);
 
   return (
     <Card>

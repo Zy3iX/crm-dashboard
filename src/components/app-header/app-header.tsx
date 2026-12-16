@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import User from "../../../public/user.svg";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { BellRing, Globe } from "lucide-react";
 import LanguageDropdown from "@/components/navigation-menu/dropdown-language";
@@ -69,8 +68,10 @@ export function AppHeader({ user }: { user: UserSession }) {
                 suppressHydrationWarning
               >
                 <Avatar className="size-7 rounded-full">
-                  <AvatarImage src={User} />
-                  <AvatarFallback>{user.username.slice(0, 2)}</AvatarFallback>
+                  <AvatarImage />
+                  <AvatarFallback>
+                    {user.username.slice(0, 2).toUpperCase()}
+                  </AvatarFallback>
                 </Avatar>
               </Button>
             }
