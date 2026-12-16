@@ -34,7 +34,7 @@ import {
 export const description = "A linear area chart of clients in chosen period";
 
 const chartConfig = {
-  _id: {
+  clientCount: {
     label: "Clients",
     color: "--var(bg-primary)",
   },
