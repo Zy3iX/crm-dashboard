@@ -10,6 +10,11 @@ export type UserType = {
   role: Role;
 };
 
+export type UserSession = Pick<
+  UserType,
+  "username" | "email" | "avatar" | "role"
+>;
+
 export type SessionType = {
   userId: Types.ObjectId;
   tokenHash: string;

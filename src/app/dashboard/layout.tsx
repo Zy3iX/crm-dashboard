@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import React from "react";
 
 import { verifySession } from "@/lib/dal";
+import { UserSession, UserType } from "@/types/auth";
 
 export default async function DashboardLayout({
   children,
@@ -16,12 +17,19 @@ export default async function DashboardLayout({
     redirect("/login");
   }
 
+  const user: UserSession = {
+    username: session.username,
+    email: session.email,
+    avatar: session.avatar ?? undefined,
+    role: session.role,
+  };
+
   return (
     <section className="dashboard-layout">
       <SidebarProvider>
-        <AppSidebar />
+        <AppSidebar role={session.role} />
         <div className="flex min-h-screen w-full flex-col">
-          <AppHeader />
+          <AppHeader user={user} />
           <main className="flex-1 overflow-auto">
             <div className="p-6">{children}</div>
           </main>

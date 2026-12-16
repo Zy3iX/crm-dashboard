@@ -91,7 +91,7 @@ const managementNavigation: NavigationTypes[] = [
   },
 ];
 
-export default function AppSidebar() {
+export default function AppSidebar({ role }: { role: string }) {
   const pathname = usePathname();
 
   const isActive = (href: string) => {
@@ -115,7 +115,7 @@ export default function AppSidebar() {
               </div>
               <div>
                 <h4 className="text-xs tracking-tighter text-blue-900">
-                  Администратор
+                  {role === "manager" ? "Manager" : "Administator"}
                 </h4>
               </div>
             </div>

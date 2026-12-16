@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import User from "../../../public/user.svg";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { BellRing, Globe } from "lucide-react";
 import LanguageDropdown from "@/components/navigation-menu/dropdown-language";
@@ -12,8 +13,9 @@ import { capitalize } from "@/utils/capitalize";
 
 import styles from "./app-header.module.css";
 import { usePathname } from "next/navigation";
+import { UserSession } from "@/types/auth";
 
-export function AppHeader() {
+export function AppHeader({ user }: { user: UserSession }) {
   const pathname = usePathname();
   const pageTitle: string =
     pathname.split("/").filter(Boolean).pop() ?? "Document";
@@ -57,6 +59,7 @@ export function AppHeader() {
             }
           />
           <ProfileDropdown
+            user={user}
             trigger={
               <Button
                 id="profile-dropdown-trigger-06"
@@ -66,8 +69,8 @@ export function AppHeader() {
                 suppressHydrationWarning
               >
                 <Avatar className="size-7 rounded-full">
-                  <AvatarImage src="https://images.shadcnspace.com/assets/profiles/user-11.jpg" />
-                  <AvatarFallback>NJ</AvatarFallback>
+                  <AvatarImage src={User} />
+                  <AvatarFallback>{user.username.slice(0, 2)}</AvatarFallback>
                 </Avatar>
               </Button>
             }
