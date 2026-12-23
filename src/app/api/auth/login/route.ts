@@ -1,5 +1,5 @@
 import dbConnect from "@/lib/db";
-import { verifyPassword } from "@/lib/password";
+import { DUMMY_PASSWORD_HASH, verifyPassword } from "@/lib/password";
 import { createSession } from "@/lib/session";
 import { LoginSchema } from "@/lib/validations/auth";
 import { User } from "@/models/user";
@@ -34,14 +34,15 @@ export async function POST(request: NextRequest) {
     await dbConnect();
     const { password, email } = safeParseBodyLogin.data;
     const user = await User.findOne({ email }).select("+passwordHash");
+    const hashToCheck = user ? user.passwordHash : DUMMY_PASSWORD_HASH
+    const isValidPassword = await verifyPassword(password, hashToCheck)
 
-    if (!user || !(await verifyPassword(password, user.passwordHash))) {
+    if (!user || !isValidPassword) {
       return NextResponse.json(
         { error: "Invalid email or password." },
         { status: 401 },
       );
     }
-
     await createSession(user._id);
     return NextResponse.json(
       {

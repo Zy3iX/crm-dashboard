@@ -1,54 +1,34 @@
 import { describe, test, expect } from "vitest";
-import { DUMMY_PASSWORD_HASH, verifyPassword } from "./password";
-import { randomBytes } from "crypto";
+import { DUMMY_PASSWORD_HASH, hashPassword, verifyPassword } from "./password";
 
 describe("test password dummy password hash variable", () => {
-  test("verify password function with dummy password hash has to be false", async () => {
-    expect(await verifyPassword("password", DUMMY_PASSWORD_HASH)).toBe(false);
-  });
+  test.each([
+    ["password", DUMMY_PASSWORD_HASH, false],
+    ["random", "", false],
+    ["wronghashtype", "string", false],
+    ["wrongtype", "aabb:ccdd", false],
+    ["emptypasswordhash", "aabb:", false],
+    ["emptysalthash", ":ccdd", false],
+    ["nohexsymbol", "zzzz:yyyy", false],
+    ["nohexsymbolfullhash", `zzzz:zzzz`, false],
+    ["", "", false],
+    ["toomuchsplittersbuffer", "aabb:ccdd:eeff", false],
+    ["emptysplitters", ":::", false],
+    ["aaaa", "aaaa", false],
+    ["aaaa", "aaaa:bbbb", false],
+  ])(
+    "await verifyPassword(%s, %s) -> %s",
+    async (password, storedHash, expected) => {
+      expect(await verifyPassword(password, storedHash)).toBe(expected);
+    },
+  );
 
-  test("verify password function with wrong hash has to be false", async () => {
-    expect(await verifyPassword("random", "")).toBe(false);
-    expect(await verifyPassword("wronghashtype", "string")).toBe(false);
-    expect(
-      await verifyPassword(
-        "wrongbytes",
-        `${randomBytes(4).toString("hex")}:${randomBytes(4).toString("hex")}`,
-      ),
-    ).toBe(false);
-    expect(
-      await verifyPassword(
-        "wrongtype",
-        "aabb:ccdd",
-      ),
-    ).toBe(false);
-    expect(
-      await verifyPassword("emptypasswordhash", `aabb:`),
-    ).toBe(false);
-    expect(await verifyPassword("emptysalthash", ":ccdd")).toBe(
-      false,
-    );
-    expect(
-      await verifyPassword("nohexsymbol", "zzzz:yyyy"),
-    ).toBe(false);
-    expect(
-      await verifyPassword(
-        "nohexsymbolfullhash",
-        `${Buffer.from("zzzz", "hex")}:${Buffer.from("zzzz", "hex")}`,
-      ),
-    ).toBe(false);
-    expect(await verifyPassword("", "")).toBe(false);
-    expect(
-      await verifyPassword(
-        "toomuchsplittersbuffer",
-        `${Buffer.from("zzzz", "hex")}:${Buffer.from("zzzz", "hex")}:${Buffer.from("zzzz", "hex")}`,
-      ),
-    ).toBe(false);
-    expect(
-      await verifyPassword(
-        "toomuchsplittershash",
-        `${randomBytes(16)}:${randomBytes(16)}:${randomBytes(16)}`,
-      ),
-    ).toBe(false);
+  test("accepts valid password and rejects wrong one", async () => {
+    const hash = await hashPassword("password123");
+    expect(await verifyPassword("password123", hash)).toBe(true);
+    expect(await verifyPassword("password12", hash)).toBe(false);
+
+    const compareHash = await hashPassword("password123");
+    expect(compareHash).not.toBe(hash) 
   });
 });
