@@ -28,6 +28,8 @@ export const hashPassword = async (password: string): Promise<string> => {
   return `${salt.toString("hex")}:${key.toString("hex")}`;
 };
 
+export const DUMMY_PASSWORD_HASH = `${crypto.randomBytes(SALT_LENGTH).toString("hex")}:${crypto.randomBytes(KEY_LEN).toString("hex")}`;
+
 export const verifyPassword = async (
   password: string,
   storedHash: string,
