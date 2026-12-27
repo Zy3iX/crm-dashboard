@@ -55,6 +55,7 @@ This project represents and shows my skills in Fullstack projects and my buildin
     ``` MONGODB_URI=your_mongodb_connection_string ```
 
 3. Run the dev server and tests:
-    ``` npm run dev
-        npm test
+    ``` 
+    npm run dev
+    npm test
     ```
