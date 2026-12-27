@@ -47,7 +47,7 @@ This project represents and shows my skills in Fullstack projects and my buildin
 
 1. Clone the repository and install dependencies:
    ```bash
-   git clone [https://github.com/Zy3iX/crm-dashboard.git](https://github.com/Zy3iX/crm-dashboard.git)
+   git clone https://github.com/Zy3iX/crm-dashboard.git
    cd crm-dashboard
    npm install
    ```
