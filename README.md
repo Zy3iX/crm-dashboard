@@ -23,8 +23,8 @@ This project represents and shows my skills in Fullstack projects and my buildin
 - [x] Server-side DAL (`verifySession`) & Next.js `proxy.ts` guard
 - [x] Protected CRM API (`/api/clients`, `/api/clients/[clientId]`, `/api/dashboard/summary`) + public `POST /api/leads`
 - [x] Fail-closed RBAC (`admin` / `manager`) with `401` / `403` separation
-- [ ] `AuditLog` model & `PATCH /api/clients/[clientId]` with Hybrid Ownership
-- [ ] Atomic lead takeover (`POST /api/clients/[clientId]/takeover`)
+- [x] `AuditLog` model & `PATCH /api/clients/[clientId]` with Hybrid Ownership
+- [x] Atomic lead takeover (`POST /api/clients/[clientId]/takeover`)
 - [ ] Basic login rate limiting & public MVP deployment
 
 ### Frontend
@@ -33,14 +33,14 @@ This project represents and shows my skills in Fullstack projects and my buildin
 - [x] Login flow (`/login`) with React Hook Form, Zod, safe redirect & toast feedback
 - [x] App header, profile dropdown & verified logout flow
 - [x] Clients table & dashboard overview UI (TanStack Query/Table, shadcn/ui)
-- [ ] Client editing & lead takeover UI wired to `PATCH` / `takeover`
+- [x] Client editing & lead takeover UI wired to `PATCH` / `takeover`
 - [ ] Public lead submission form
 
 ### Security & Testing
 
 - [x] Unit tests for RBAC (`permissions.test.ts`), Open Redirect (`getSafeRedirect.test.ts`), and password hashing (`password.test.ts`)
 - [x] Timing-enumeration verification on `/api/auth/login`
-- [ ] Integration tests for ownership & atomic takeover
+- [x] Integration tests for ownership & atomic takeover
 - [ ] Architecture diagram & live demo with synthetic data
 
 ## Local Setup

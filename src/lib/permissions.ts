@@ -78,7 +78,6 @@ export const ROLES_PERMISSIONS = {
     "client:read",
     "client:create",
     "client:update",
-    "client:reassign",
     "client:takeover",
     "user:read",
     "guide:read",

@@ -207,7 +207,7 @@ export async function PATCH(
       );
     }
 
-    const auditLog = await AuditLog.create({
+    await AuditLog.create({
       action: Object.hasOwn(safeParseBodyPartial.data, "activeManager")
         ? "client:reassign"
         : "client:update",
@@ -307,6 +307,15 @@ export async function DELETE(
         { status: 404 },
       );
     }
+
+    await AuditLog.create({
+      actorId: session.id,
+      targetId: id,
+      action: "client:delete",
+      changes: {
+        _id: id,
+      },
+    });
 
     return NextResponse.json(
       {
